@@ -41,6 +41,8 @@ The reintroduction of wolves to Yellowstone National Park represents one of the 
 
 Contrasting Yellowstone's fierce protections of their wolf population, the State of Utah takes a very different approach. Under Utah's Wolf Management Plan, wolves that encroach upon livestock are often subject to lethal removal \cite{utah_wolves}. In addition, the state manages its elk population through the distribution of game tags in the winter \cite{utah_drawings}. Thus, Yellowstone and the State of Utah both take very different approaches to managing their ecologies, with Yellowstone focused on conservation and Utah focused on conservation within the bounds of human agriculture and gaming.
 
+Because small changes in parameters can produce very different outcomes, simple Lotka--Volterra models are not robust. They also leave out many factors existant in the real world, such as time spent hunting according to prey density (handling time) and interference among predators (wolves going after the same elk). Holling Type~II adds handling time but still treats predators as independent \cite{holling1959}. To better model our population dynamics, we chose a Beddington--DeAngelis response, which keeps that handling-time effect and accounts for interference among wolves as predator density rises \cite{beddington1975,deangelis1975}. Additionally, we seek to test different human policies regarding hunting and farming not seen in protected areas such as Yellowstone, where much ecological study has been done \cite{ripple2012}.
+
 We attempt to model these dynamics between wolves, elk, farmers, hunters, and available vegetation to motivate policy for an anthropocentric ecosystem.
 
 
@@ -60,7 +62,11 @@ We attempt to model these dynamics between wolves, elk, farmers, hunters, and av
 %% Second Section 
 \section{Modeling}
 
-For our model we chose to use a Beddington--DeAngelis functional response to our Lotka--Volterra predator-prey system \cite{beddington1975,deangelis1975}, incorporating interference among predators (hunters and wolves going after the same elk) as well as prey density (hunting is easier when prey are closer together). We also include how farmers change carrying capacity by siphoning off land for livestock and crops:
+The Lotka--Volterra predation term ($aEW$) ignores time spent hunting according to prey density and treats predators as independent. Holling Type~II adds handling time but still has no predator interference \cite{holling1959}. We use Beddington--DeAngelis \cite{beddington1975,deangelis1975},
+\[
+\frac{aEW}{1+ahE+cW},
+\]
+so that per-wolf kill rate (the $ahE$ term) slows when it's harder to find and kill prey or when wolves are dense (the $cW$ term). Human intervention enters separately as the linear policy terms $h_EE$ (humans hunting elk), $h_WW$ (humans hunting wolves), and $p_FW$ (farmers killing wolves), not through the Beddington--DeAngelis denominator. Farmers enter by reducing carrying capacity $K_F$ via directing land use to livestock and crops.
 
 \begin{align*}
 \frac{dE}{dt} &= rE\left(1-\frac{E}{K_F}\right)
@@ -69,7 +75,7 @@ For our model we chose to use a Beddington--DeAngelis functional response to our
 -mW-h_WW-p_FW
 \end{align*}
 
-No model is perfect and we seek to understand the implications of our modeling choices. In this framework we explore how modeling choices such as looking at different models to modeling the interaction between species in different ways. The parameters we consider are as follows:
+No model is perfect, so we note the limitations of our modeling choices. For instance, we only track the populations of wolves and elk, not any other species. We also treat birth and death rates as constant, ignoring seasonal variations. Similarly, we treat hunting, farming, and carrying capacity rates all the same when in reality they differ greatly based on the season and other environmental factors (rainfall, temperature, etc.) We also don't account for wolves and elk migrating in or out of the area our policy attempts to model.With that being said, the parameters we consider are as follows:
 
 \begin{itemize}
     \item \textbf{$K_F$}: The social or agricultural carrying capacity of the elk population. This value is modulated by farmer land-use; as farmers take up vegetation for domestic livestock or crops, $K_F$ decreases relative to the maximum environmental capacity.
@@ -153,6 +159,8 @@ nonhyperbolic and require separate analysis which is not the focus of this paper
 \section{Results}
 
 % Clearly and succinctly state and describe the conclusions that you can draw from the model you have achieved (or the many failed attempts), and your numerical simulations.  Does your model(s) perform well quantitatively or qualitatively?
+
+Unless otherwise noted, $E$ and $W$ are units of elk and wolves, not their literal population sizes. As such, our wolf reintroduction policy matches Yellowstone's qualitatively, with wolf recovery drastically reducing the elk population \cite{nps_wolf_history,nps_elk,nps_wolf_management}.
 
 \subsection{Frontier Expansion}
 
@@ -305,6 +313,7 @@ If we had more time, we would have investigated different optimization methods f
 We learned that our model has a stable coexistence equilibrium that attracts every starting point we tested, as shown in our figures above. We also learned the impact that discrete outside influences, such as hunting and the reintroduction of wolves, can have on populations, which we modeled as discrete changes over time.
 Ultimately, we learned the strong impact that policy can have on wolf and elk populations and the important role conservationists play in striving to achieve equilibrium for the safety of these animal populations and the welfare of national land. Our results show that there are many ways to reach a stable equilibrium, and choosing among them, whether to favor more wolves, more elk, or more room for agriculture, is ultimately a judgment call for policymakers.
 
+%TODO: do we need a concrete policy takeaway or is this enough?%
 
 \section{AI Disclosure}
 
