@@ -4,3 +4,4 @@ __pycache__/
 # LaTeX build output (keep paper.tex tracked)
 VERYIMPORTANTPAPER/paper*
 !VERYIMPORTANTPAPER/paper.tex
+!VERYIMPORTANTPAPER/paper.ipynb
