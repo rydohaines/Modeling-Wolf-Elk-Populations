@@ -185,7 +185,7 @@ The linear function provides a baseline, the exponential schedule starts slowly 
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{frontier_introduction_schedules.pdf}
+    \includegraphics[width=0.80\linewidth]{frontier_introduction_schedules.pdf}
     \caption{Three schedules for gradually increasing farmer and hunter pressure. Each curve gives the fraction of maximum pressure applied at time $t$: the linear schedule increases steadily, the exponential schedule starts slowly and accelerates, and the arctangent schedule rises most quickly near the middle. Pressure is zero before $t=10$ and reaches its maximum at $t=45$; dashed lines mark those times.}
     \label{fig:schedules}
 \end{figure}
@@ -194,7 +194,7 @@ We expected the introduction schedule to change the outcome, perhaps preserving 
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{frontier_introduction_population_response.pdf}
+    \includegraphics[width=0.80\linewidth]{frontier_introduction_population_response.pdf}
     \caption{Elk (top) and wolf (bottom) populations under the linear, exponential, and arctangent pressure schedules shown in Figure~\ref{fig:schedules}. All runs start at $(E,W)=(600,50)$; farmer and hunter pressure rise from zero at $t=10$ to $F_{\max}=40$ and $H_{\max}=25$ at $t=45$. The trajectories differ during the transition but approach the same long-run state. Parameters are $r_E=0.40$, $K=1200$, $\alpha_{FE}=10$, $a=0.001$, $h=1$, $c=0.001$, $\eta=0.25$, $d_W=0.08$, $F=6$, $H=4$, $c_{HE}=0.003$, and $c_{FW}=0.00009$.}
     \label{fig:frontierpop}
 \end{figure}
@@ -225,7 +225,7 @@ These comparisons indicate that an apparently adequate managed harvest rule can 
 Figure~\ref{fig:hunting} shows the tracked rule alone and two realizations that add untracked removals.
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{trapper_policies_comparison.pdf}
+    \includegraphics[width=0.80\linewidth]{trapper_policies_comparison.pdf}
     \caption{Relative elk and wolf abundances over 400 time units from $(E_0,W_0)=(800,40)$; each curve is divided by its initial abundance, and the dashed line marks the wolf target $W_{\mathrm{target}}=25$ divided by $W_0$. At five-unit intervals, tracked effort is updated as $\operatorname{clip}(1+0.45(W_{\mathrm{lag}}-25),0,55)$ and held fixed between updates. The top panel uses this rule alone. The middle and bottom panels add stochastic untracked hunting with mean effort $18$ and lognormal scale $0.4$ (seeds 1 and 0, respectively); wolves persist in the first realization and fall below the model's quasi-extinction threshold in the second.}
     \label{fig:hunting}
 \end{figure}
@@ -235,7 +235,7 @@ Figure~\ref{fig:hunting} shows the tracked rule alone and two realizations that 
 When wolves are absent, elk increase toward their habitat-limited equilibrium. This can reduce the vegetation remaining in the model, as shown in Figure~\ref{fig:extinctcomp}.
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{wolf_extinction_comparison.pdf}
+    \includegraphics[width=0.80\linewidth]{wolf_extinction_comparison.pdf}
     \caption{Wolf presence and vegetation proxy over 80 time units under matched habitat and elk-hunting parameters ($K_F=100$, $h_E=0.01$). In the top panel, the run with wolves starts at $(E,W)=(55,18)$ and the no-wolf run at $(55,0)$; elk rise toward the carrying capacity when wolves are absent. The bottom panel shows the vegetation proxy $\max(0,1-E/K_F)$ for the same two runs, indicating much less remaining vegetation without wolves.}
     \label{fig:extinctcomp}
 \end{figure}
@@ -244,7 +244,7 @@ In these simulations, wolf presence is associated with lower elk abundance and m
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{wolf_extinction_timeseries.pdf}
+    \includegraphics[width=0.80\linewidth]{wolf_extinction_timeseries.pdf}
     \caption{Elk and wolf populations over 80 time units during policy-driven wolf decline (top) and elk recovery after wolves are already absent (bottom). In the top panel, the run starts at $(E,W)=(45,12)$ with $K_F=110$, $h_E=0.04$, $h_W=0.35$, and $p_F=0.45$; wolves approach functional extinction as elk recover. In the bottom panel, $W=0$ throughout and elk approach the hunting-adjusted equilibrium $K_F(1-h_E/r)\approx102$, shown by the dashed line.}
     \label{fig:extinctts}
 \end{figure}
@@ -280,8 +280,7 @@ Yellowstone's wolf reintroduction illustrates how policy can reverse a local ext
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]
-    {reintroduction_phi_0_vs_025_populations.pdf}
+    \includegraphics[width=0.80\linewidth]{reintroduction_phi_0_vs_025_populations.pdf}
     \caption{Wolf and elk populations through extinction and 
     reintroduction under full ($\phi=0$) and partial 
     ($\phi=0.25$) protection. Heavy human-caused mortality 
@@ -295,20 +294,20 @@ Yellowstone's wolf reintroduction illustrates how policy can reverse a local ext
     \label{fig:reintropop}
 \end{figure}
 
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.95\linewidth]
-    {reintroduction_phi_0_vs_025_equilibria.pdf}
-    \caption{Phase planes under full ($\phi=0$) and partial 
-    ($\phi=0.25$) protection, with no further releases. 
-    Streamlines show the flow, while colored curves represent 
-    trajectories from nine initial conditions combining 
-    $E_0\in\{15,50,102\}$ and $W_0\in\{0.3,5,15\}$. 
-    All trajectories converge to stable coexistence equilibria 
-    of approximately $(E^*,W^*)=(33,17.7)$ under full 
-    protection and $(60,9.3)$ under partial protection.}
-    \label{fig:reintroeq}
-\end{figure}
+% \begin{figure}[!htbp]
+%     \centering
+%     \includegraphics[width=0.95\linewidth]
+%     {reintroduction_phi_0_vs_025_equilibria.pdf}
+%     \caption{Phase planes under full ($\phi=0$) and partial 
+%     ($\phi=0.25$) protection, with no further releases. 
+%     Streamlines show the flow, while colored curves represent 
+%     trajectories from nine initial conditions combining 
+%     $E_0\in\{15,50,102\}$ and $W_0\in\{0.3,5,15\}$. 
+%     All trajectories converge to stable coexistence equilibria 
+%     of approximately $(E^*,W^*)=(33,17.7)$ under full 
+%     protection and $(60,9.3)$ under partial protection.}
+%     \label{fig:reintroeq}
+% \end{figure}
 
 
 
