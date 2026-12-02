@@ -176,18 +176,17 @@ We expected the introduction schedule to change the outcome, perhaps preserving 
     \label{fig:frontierpop}
 \end{figure}
 
-\subsection{Wolf Hunting Policies}
+\subsection{Dynamic Wolf Hunting Policies}
 
-The underlying dynamics are a predator--prey system for elk and wolves. Elk grow subject to a carrying capacity, wolves recruit through predation on elk, and both populations experience natural mortality. In these experiments, farmers are set to zero so that the only additional human pressure on wolves is hunting. This isolates the effect of harvest rules on the coupled populations.
-Hunting effort is updated periodically rather than continuously. At the start of each decision interval, effort is computed from the wolf abundance recorded at the previous decision and is then held fixed until the next update. Wolf losses due to hunting increase with both current wolf abundance and current effort.
+We explored the interplay between hunting and farming policies, and how they can potentially affect the long term behaviour of the system. We describe two approaches we took in modeling how policy decisions can impact population dynamics and then discuss the role of policy and its consequences.
 \subsubsection{Tracked adaptive policy}
-The managed (tracked) rule is abundance-dependent. When the lagged wolf census exceeds a prescribed target, effort is increased; when abundance falls below the target, effort is reduced, subject to a lower bound of zero and an upper cap. Under the default parameters, this feedback produces a stable positive wolf population and a correspondingly stable elk trajectory. In that regime, the policy functions as a control mechanism that regulates wolf density rather than driving the predator to extinction.
+The managed (or tracked) policy is dependent on the current wolf abundance. It increases proportionally with the current population. Under the default parameters, this feedback produces a stable positive wolf population and a correspondingly stable elk trajectory. In that regime, the policy functions as a control mechanism that regulates wolf density rather than driving the predator to extinction.
 \subsubsection{Untracked harvest}
 A second scenario retains the same tracked rule and adds an independent, stochastic component of wolf removal. This term represents harvest outside the managed quota, such as unreported take. Importantly, the noise enters through removals, not through observation error in the census: managers still respond to the true lagged count, but total hunting pressure is the sum of managed effort and untracked effort.
 Because untracked removals can remain positive even when the managed policy has already reduced legal effort, the stabilizing feedback of the tracked rule can be weakened or overridden.
 \subsubsection{Role of the policy in the system}
 The policy matters because it introduces a state-dependent human feedback into the ecological model. Equilibrium behavior and stability therefore depend not only on biological parameters, but also on policy parameters such as the abundance target, the responsiveness of effort to deviations from that target, the length of the decision interval, and effort caps.
-Under the tracked policy alone, the defaults support coexistence. When the same policy is supplemented by untracked harvest, outcomes become path-dependent: in some realizations wolves persist at reduced abundance, while in others they fall below a quasi-extinction threshold and remain extinct. After wolf extinction, elk increase toward carrying capacity, consistent with release from predation. The principal long-run ecological consequence is therefore loss of the predator population, not collapse of elk.
+Under the tracked policy alone, the defaults support coexistence. When the same policy is supplemented by untracked harvest, outcomes can merely be impacted by noise, while in others the illegal taking can compound the affects of the tracked policy leading to extinction. After wolf extinction, elk increase toward carrying capacity, consistent with release from predation. 
 These comparisons indicate that an apparently adequate managed harvest rule can fail once removals include a component outside managerial control. Evaluating hunting policy in this system therefore requires accounting for both the formal control rule and additional untracked pressure on wolves.
 Figure~\ref{fig:hunting} shows the tracked rule alone and two realizations that add untracked removals.
 \begin{figure}[!htbp]
