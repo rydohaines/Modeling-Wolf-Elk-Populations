@@ -8,7 +8,6 @@
 \usepackage{graphicx}
 \usepackage{amssymb,amsmath,amsthm}
 \usepackage{placeins} %enables \FloatBarrier, which prevents figures and tables from going below it.
-\usepackage{capt-of}
 \usepackage[hidelinks]{hyperref} %makes cross references into hyperlinks without visible boxes.
 \usepackage[utf8]{inputenc}
 \usepackage{textcomp}
@@ -26,46 +25,31 @@
 \author{Adam Eubanks, Ryan Haines, Norman Rasmussen, Jed Woods}
 
 % Change the date to match the date you actually wrote this paper
-\date{18 November 2026} % or use \today
+\date{2 December 2026} % or use \today
 
 \begin{abstract}
-How does public policy affect predator-prey populations? We use a Lotka--Volterra model with a Beddington--DeAngelis functional response to study elk and wolf populations under human pressures from hunting, agriculture, and livestock protection. We examine how these pressures affect ecological equilibria, and use simulations to explore wolf decline, reintroduction, and changing harvest policies. The results illustrate how policy choices can alter the long-run balance between wolves and elk in the model.
+How does public policy affect predator--prey populations? We use a Lotka--Volterra model with a Beddington--DeAngelis functional response to study elk and wolf populations under human pressures from hunting, agriculture, and livestock protection. We examine how these pressures affect ecological equilibria, and use simulations to explore wolf decline, reintroduction, and changing harvest policies. The results illustrate how policy choices can alter the long-run balance between wolves and elk in the model.
 \end{abstract}
 
-\maketitle % this actually makes the title
+\maketitle
 
 %% First Section
 \section{Background/Motivation}
 
-
-The reintroduction of wolves to Yellowstone National Park represents one of the greatest success stories of ecological policy. Federal policy against wolves resulted in their extinction from the Yellowstone area for a period of 70 years \cite{nps_wolf_history}. During this time, the elk population surged to nearly 20,000 animals \cite{nps_elk}. This resulted in severe over-grazing that destabilized the ecology of the whole park \cite{nps_cycles}. In response, Federal agencies reintroduced the native apex predator (the wolf) to Yellowstone, resulting in a ``trophic cascade'' that promulgated throughout the whole food chain \cite{nps_wolf_history}. With a present population of 70-80 wolves, Yellowstone's elk population has stabilized to $\sim$5,500 animals \cite{nps_wolf_management,nps_elk}. By increasing vegetation through predation, the reintroduction of wolves has even improved seemingly non-related parts of the ecosystem, such as the beaver population, various bird populations, and flooding \cite{ripple2012}.
+The reintroduction of wolves to Yellowstone National Park represents one of the greatest success stories of ecological policy. Federal policy against wolves resulted in their extinction from the Yellowstone area for a period of 70 years \cite{nps_wolf_history}. During this time, the elk population surged to nearly 20,000 animals \cite{nps_elk}. This resulted in severe overgrazing that destabilized the ecology of the whole park \cite{nps_cycles}. In response, Federal agencies reintroduced the native apex predator (the wolf) to Yellowstone, resulting in a ``trophic cascade'' that propagated throughout the whole food chain \cite{nps_wolf_history}. With a present population of 70--80 wolves, Yellowstone's elk population has stabilized to $\sim$5,500 animals \cite{nps_wolf_management,nps_elk}. By increasing vegetation through predation, the reintroduction of wolves has even benefited seemingly unrelated parts of the ecosystem, such as beaver populations, bird populations, and flood protection \cite{ripple2012}.
 
 In contrast to Yellowstone's protections for wolves, the State of Utah takes a different approach. Under Utah's Wolf Management Plan, wolves that threaten livestock may be subject to lethal removal \cite{utah_wolves}. In addition, the state manages its elk population through the distribution of hunting permits \cite{utah_drawings}. Yellowstone emphasizes wolf conservation, while Utah's management also accounts for conflicts with livestock and regulated hunting.
 
-We seek to explore different human policies regarding hunting and farming not seen in protected areas such as Yellowstone, where much ecological study has been done \cite{ripple2012}. We model interactions among wolves, elk, farmers, hunters, and vegetation to examine how human policy affects the ecosystem. Research has been done from the National Park Service with specific data analysis on the wolf population\cite{cassidy2025yellowstone}. Montana State also has researched how climate impacts these populations \cite{woleslagle2024wolf}. While we acknowledge that the work presented here is not novel, we seek to explore a simplified version of a complex problem to compare various policies and understand the mechanisms behind one of the greatest ecological success stories in American history. Below we generalize wolf and elk interactions and does not try to model a specific area or time period.
-
-
-
-
-% \begin{figure}[!htbp]
-% \begin{center} %Put your images in a figure like this
-% \includegraphics[width=\textwidth]{Myfig.pdf} % Better to make them pdfs than png or gif or jpeg
-% \end{center}
-% \caption{Plots should be high resolution (pdf 300dpi), uncluttered, a reasonable size, and easily readable and understandable. If you make plots in MatPlotLib, be sure to set the \texttt{figsize} option to be the actual size in inches that your final figure will be in the LaTeX document (so width 5 for a full-width figure).  Otherwise when you put your figure in your document it will scale the text to be a bad size---either too big or too small.  All figures should have a complete caption that helps the reader make sense of the figure even if they haven't read the paper yet. Here is an example: This figure shows the risk or mean squared error (in black) of for a generic family of regression models as a function of model complexity (the number of free parameters in the model).  The generalized aliasing decomposition shows that the risk is the sum of three parts: Model insufficiency (red), Data insufficiency (green), and Aliasing (blue).  Model insufficiency is monotonically decreasing as a function of complexity, Data insufficiency vanishes when the number of parameters is less than the number of training points (the classical regime), but increases monotonically in the modern regime (where the number of parameters is greater than the number of data points).  Aliasing generally increases up to the interpolation threshold and decreases thereafter, converging to zero almost surely as the number of parameters goes to infinity.  
-% }
-% \label{fig:MeanSquaredError} % for automatic cross referencing
-% \end{figure}
-
-
+We explore hunting and farming policies not seen in protected areas such as Yellowstone, where much ecological study has been done \cite{ripple2012}. We model interactions among wolves, elk, farmers, hunters, and vegetation (carrying capacity) to examine how human policy affects the ecosystem. The National Park Service has published data analyses of the wolf population \cite{cassidy2025yellowstone}, and Montana State University has researched how climate impacts these populations \cite{woleslagle2024wolf}. While we acknowledge that the work presented here is not novel, we study a simplified version of this complex problem to compare policies. Below we generalize wolf and elk interactions and do not try to model a specific area or time period.
 
 %% Second Section 
 \section{Modeling}
 
-Because small changes in parameters can produce very different outcomes, simple Lotka--Volterra models are not robust. They also leave out many factors existant in the real world, such as time spent hunting according to prey density (handling time) and interference among predators (wolves going after the same elk). Holling Type~II adds handling time but still treats predators as independent \cite{holling1959}. To better model our population dynamics, we chose a Beddington--DeAngelis response, which keeps that handling-time effect and accounts for interference among wolves as predator density rises \cite{beddington1975,deangelis1975}.
+Because small changes in parameters can produce very different outcomes, simple Lotka--Volterra models are not robust. They also leave out many factors existing in the real world, such as time spent hunting according to prey density (handling time) and interference among predators (wolves going after the same elk). Holling Type~II adds handling time but still treats predators as independent \cite{holling1959}. To better model our population dynamics, we chose a Beddington--DeAngelis response, which keeps that handling-time effect and accounts for interference among wolves as predator density rises \cite{beddington1975,deangelis1975}.
 \[
 \frac{aEW}{1+ahE+cW},
 \]
-so that per-wolf kill rate (the $ahE$ term) slows when it's harder to find and kill prey or when wolves are dense (the $cW$ term). Human intervention enters separately as the linear policy terms $h_EE$ (humans hunting elk), $h_WW$ (humans hunting wolves), and $p_FW$ (farmers killing wolves), not through the Beddington--DeAngelis denominator. Farmers enter by reducing carrying capacity $K_F$ via directing land use to livestock and crops.
+so that per-wolf kill rate (the term containing $ahE$) slows when it is harder to find and kill prey or when wolves are dense (the term containing $cW$). Human intervention enters separately as the linear policy terms $h_EE$ (humans hunting elk), $h_WW$ (humans hunting wolves), and $p_FW$ (farmers killing wolves), not through the Beddington--DeAngelis denominator. Farmers enter by reducing carrying capacity $K_F$ by directing land use to livestock and crops.
 
 \begin{align*}
 \frac{dE}{dt} &= rE\left(1-\frac{E}{K_F}\right)
@@ -74,10 +58,10 @@ so that per-wolf kill rate (the $ahE$ term) slows when it's harder to find and k
 -mW-h_WW-p_FW
 \end{align*}
 
-No model is perfect, so we note the limitations of our modeling choices. For instance, we only track the populations of wolves and elk, not any other species. We also treat birth and death rates as constant, ignoring seasonal variations. Similarly, we treat hunting, farming, and carrying capacity rates all the same when in reality they differ greatly based on the season and other environmental factors (rainfall, temperature, etc.) We also don't account for wolves and elk migrating in or out of the area our policy attempts to model. With that being said, the parameters we consider are as follows:
+We only track the populations of wolves and elk, not any other species. We also treat birth and death rates as constant, ignoring seasonal variations. Similarly, we treat hunting, farming, and carrying capacity rates all the same when in reality they differ greatly based on the season and other environmental factors (rainfall, temperature, etc.). We also do not account for wolves and elk migrating in or out of the area we attempt to model. The parameters we consider are as follows:
 
 \begin{itemize}
-    \item \textbf{$K_F$}: The social or agricultural carrying capacity of the elk population. This value is modulated by farmer land-use; as farmers take up vegetation for domestic livestock or crops, $K_F$ decreases relative to the maximum environmental capacity.
+    \item \textbf{$K_F$}: The social or agricultural carrying capacity of the elk population. This value is modulated by farmer land use; as farmers take up vegetation for domestic livestock or crops, $K_F$ decreases relative to the maximum environmental capacity.
 
     \item \textbf{$h_E$}: The per capita hunting rate of elk by human hunters.
 
@@ -85,20 +69,20 @@ No model is perfect, so we note the limitations of our modeling choices. For ins
 
     \item \textbf{$p_F$}: The lethal removal rate of wolves driven by livestock protection policies.
     
-    \item \textbf{$r$}: The elk  growth rate
-    
-    \item \textbf{$h$}: Time it takes for predator to hunt prey 
-    
-    \item \textbf{$c$}: Predator interference (ie. predator competition for the same elk)
-    
-    \item \textbf{$b$}: Conversion efficiency (ie. energy transfered)
-    
-    \item \textbf{$a$}: Attack rate
+    \item \textbf{$r$}: The elk growth rate.
 
-    \item \textbf{$m$}: Wolf natural mortality
+    \item \textbf{$h$}: Time it takes for a predator to hunt prey.
+
+    \item \textbf{$c$}: Predator interference (i.e., predator competition for the same elk).
+
+    \item \textbf{$b$}: Conversion efficiency (i.e., energy transferred).
+
+    \item \textbf{$a$}: Attack rate.
+
+    \item \textbf{$m$}: Wolf natural mortality.
 \end{itemize}
 
-We begin our analysis by looking at the 3 equilibrium points.
+We begin our analysis by looking at the three equilibrium points.
 For convenience, define
 \[
 \rho=r-h_E,\qquad q=m+h_W+p_F,\qquad
@@ -151,33 +135,16 @@ J^*=
 \]
 The coexistence equilibrium is locally asymptotically stable when
 $\operatorname{tr}(J^*)<0$ and $\det(J^*)>0$. Equality cases are
-nonhyperbolic and require separate analysis which is not the focus of this paper.
-
-% \begin{figure}[!htbp]
-%     \centering
-%     \includegraphics[width=0.64\textwidth,height=0.24\textheight,keepaspectratio]{simple_model_flow.pdf}
-%     \caption{Phase-plane flow of the wolf--elk model, with elk abundance $E$ on the horizontal axis and wolf abundance $W$ on the vertical axis. Arrows show the direction of change, and the color scale gives the logarithm of one plus the speed $\sqrt{(dE/dt)^2+(dW/dt)^2}$. The trajectories approach a positive-population equilibrium. Parameters are $r_E=0.40$, $K=1200$, $\alpha_{FE}=10$, $a=0.001$, $h=1$, $c=0.001$, $\eta=0.25$, $d_W=0.08$, $F=6$, $H=4$, $c_{HE}=0.003$, and $c_{FW}=0.004$.}
-%     \label{fig:phaseplane}
-% \end{figure}
-
-
-
-
-
-
+nonhyperbolic and require separate analysis, which is not the focus of this paper.
 
 %% Third Section
 \section{Results}
 
-% Clearly and succinctly state and describe the conclusions that you can draw from the model you have achieved (or the many failed attempts), and your numerical simulations.  Does your model(s) perform well quantitatively or qualitatively?
-
-Unless otherwise noted, $E$ and $W$ are units of elk and wolves, not their literal population sizes. 
-% HAHA
-As such, our wolf reintroduction policy matches Yellowstone's qualitatively, with wolf recovery drastically reducing the elk population \cite{nps_wolf_history,nps_elk,nps_wolf_management}.
+Unless otherwise noted, $E$ and $W$ are units of elk and wolves, not their literal population sizes. Qualitatively, our wolf reintroduction results match Yellowstone's, where wolf reintroduction drastically reduces the elk population \cite{nps_wolf_history,nps_elk,nps_wolf_management}.
 
 \subsection{Frontier Expansion}
 
-One of the first ideas we had was to try to model a frontier expansion, imagining farmers and hunters settling a new area. To model this, we assumed that the expansion would start at 0\% and end with 100\%. We added a function $u(x):\mathbb R \to [0,1]$  to show how this expansion occurs. We used 3 variations:
+We model a frontier expansion in which farmers and hunters settle a new area. We assume the expansion starts at 0\% and ends at 100\%, and introduce a function $u(t):\mathbb R \to [0,1]$ that shows how environmental pressure increases. We used three variations:
 \[
 u(t)=\operatorname{clip}\!\left(\frac{t-t_0}{D},\,0,\,1\right),
 \qquad D>0,
@@ -200,28 +167,18 @@ The linear function provides a baseline, the exponential schedule starts slowly 
     \label{fig:schedules}
 \end{figure}
 
-We expected the introduction schedule to change the outcome, perhaps preserving the ecosystem under gradual pressure while rapid pressure would disrupt it. Instead, the simulations approach the same long-run state under both schedules as seen in Figures~\ref{fig:frontierpop}. We cannot show the many different parameter changes that were made in attempts to destabilize the system, but it is sufficient to say we could not find a way to disrupt the stability, only prolong the time till stability. 
+We expected the introduction schedule to change the outcome, perhaps preserving the ecosystem under gradual pressure while rapid pressure would disrupt it. Instead, the simulations approach the same long-run state under all three schedules as seen in Figure~\ref{fig:frontierpop}. We cannot show the many different parameter changes that were made in attempts to destabilize the system, but it is sufficient to say we could not find a way to disrupt the stability, only prolong the time to stability. 
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.80\linewidth]{frontier_introduction_population_response.pdf}
-    \caption{Elk (top) and wolf (bottom) populations under the linear, exponential, and arctangent pressure schedules shown in Figure~\ref{fig:schedules}. All runs start at $(E,W)=(600,50)$; farmer and hunter pressure rise from zero at $t=10$ to $F_{\max}=40$ and $H_{\max}=25$ at $t=45$. The trajectories differ during the transition but approach the same long-run state. Parameters are $r_E=0.40$, $K=1200$, $\alpha_{FE}=10$, $a=0.001$, $h=1$, $c=0.001$, $\eta=0.25$, $d_W=0.08$, $F=6$, $H=4$, $c_{HE}=0.003$, and $c_{FW}=0.00009$.}
+    \caption{Elk (top) and wolf (bottom) populations under the linear, exponential, and arctangent pressure schedules shown in Figure~\ref{fig:schedules}. All runs start at $(E,W)=(600,50)$; $K_F$, $h_E$, and $p_F$ rise with the schedule from zero pressure at $t=10$ to $K_F=800$, $h_E=0.075$, and $p_F=0.0036$ at $t=45$. The trajectories differ during the transition but approach the same long-run state. Parameters are $r=0.40$, $a=0.001$, $h=1$, $c=0.001$, $b=0.25$, $m=0.08$, and $h_W=0$.}
     \label{fig:frontierpop}
 \end{figure}
 
-% \begin{figure}[!htbp]
-%     \centering
-%     \includegraphics[width=0.64\textwidth,height=0.24\textheight,keepaspectratio]{playground2_wolf_vs_elk.pdf}
-%     \caption{Wolf--elk phase-plane trajectories comparing a gradual introduction with full farmer and hunter pressure from the start. Elk abundance is on the horizontal axis and wolf abundance on the vertical axis; the black dot marks the shared initial state $(E,W)=(650,110)$. The gradual run applies a smoothstep ramp from $t=10$ to $t=11$, while the full-force run applies $F=40$ and $H=25$ from $t=0$. Both runs approach the same equilibrium, but at different rates. The frontier simulations use $c_{FW}=0.00009$ and the biological parameters listed for Figure~\ref{fig:frontierpop}.}
-%     \label{fig:frontierphase}
-% \end{figure}
-
-
-
-
 \subsection{Wolf Hunting Policies}
 
-The underlying dynamics are a predator--prey system for elk and wolves. Elk grow subject to a carrying capacity, wolves recruit through predation on elk, and both populations experience natural mortality. In the trapping experiments, farmers are set to zero so that the only additional human pressure on wolves is hunting. This isolates the effect of harvest rules on the coupled populations.
+The underlying dynamics are a predator--prey system for elk and wolves. Elk grow subject to a carrying capacity, wolves recruit through predation on elk, and both populations experience natural mortality. In these experiments, farmers are set to zero so that the only additional human pressure on wolves is hunting. This isolates the effect of harvest rules on the coupled populations.
 Hunting effort is updated periodically rather than continuously. At the start of each decision interval, effort is computed from the wolf abundance recorded at the previous decision and is then held fixed until the next update. Wolf losses due to hunting increase with both current wolf abundance and current effort.
 \subsubsection{Tracked adaptive policy}
 The managed (tracked) rule is abundance-dependent. When the lagged wolf census exceeds a prescribed target, effort is increased; when abundance falls below the target, effort is reduced, subject to a lower bound of zero and an upper cap. Under the default parameters, this feedback produces a stable positive wolf population and a correspondingly stable elk trajectory. In that regime, the policy functions as a control mechanism that regulates wolf density rather than driving the predator to extinction.
@@ -255,7 +212,7 @@ In these simulations, wolf presence is associated with lower elk abundance and m
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.80\linewidth]{wolf_extinction_timeseries.pdf}
-    \caption{Elk and wolf populations over 80 time units during policy-driven wolf decline (top) and elk recovery after wolves are already absent (bottom). In the top panel, the run starts at $(E,W)=(45,12)$ with $K_F=110$, $h_E=0.04$, $h_W=0.35$, and $p_F=0.45$; wolves approach functional extinction as elk recover. In the bottom panel, $W=0$ throughout and elk approach the hunting-adjusted equilibrium $K_F(1-h_E/r)\approx102$, shown by the dashed line.}
+    \caption{Elk and wolf populations over 80 time units during policy-driven wolf decline (top) and elk recovery after wolves are already absent (bottom). In the top panel, the run starts at $(E,W)=(45,12)$ with $K_F=110$, $h_E=0.04$, $h_W=0.35$, and $p_F=0.45$; wolves approach functional extinction as elk recover. In the bottom panel, $W=0$ throughout and elk approach the hunting-adjusted equilibrium $K_F(1-h_E/r)\approx102$ with $r=0.55$, shown by the dashed line.}
     \label{fig:extinctts}
 \end{figure}
 
@@ -271,23 +228,6 @@ Yellowstone's wolf reintroduction illustrates how policy can reverse a local ext
 + R(t).
 \]
 
-
-% \begin{figure}[!htbp]
-%     \centering
-%     \begin{minipage}[t]{0.48\textwidth}
-%     \centering
-%     \includegraphics[width=\linewidth,height=0.20\textheight,keepaspectratio]{reintroduction_phi_0_vs_025_populations.pdf}
-%     \end{minipage}\hfill
-%     \begin{minipage}[t]{0.48\textwidth}
-%     \centering
-%     \includegraphics[width=\linewidth,height=0.20\textheight,keepaspectratio]{reintroduction_phi_0_vs_025_equilibria.pdf}
-%     \end{minipage}
-%     \captionof{figure}{Wolf and elk populations through extinction and reintroduction under full protection (left, $\phi=0$) and partial protection (right, $\phi=0.25$). Heavy human-caused mortality first drives wolves functionally extinct while elk rise to approximately $102$. Then approximately $30$ wolves are released in years $5$ and $6$. Under full protection, wolves overshoot to approximately $225$ and settle at $177$ ($17.7$ units), while elk fall to $33$. Under partial protection, wolves settle at approximately $93$ ($9.3$ units) and elk at $60$. Populations are in scaled model units ($1$ wolf unit $\approx 10$ wolves).}
-%     \label{fig:reintropop}
-%     \captionof{figure}{Phase planes under full protection (left, $\phi=0$) and partial protection (right, $\phi=0.25$), with no further releases. Streamlines show the flow; colored curves show trajectories from nine initial conditions combining low, medium, and high elk populations ($15$, $50$, $102$) and wolf populations ($0.3$, $5$, $15$ units). All trajectories converge to a stable coexistence equilibrium: approximately $(E^*,W^*)=(33,17.7)$ under full protection and $(60,9.3)$ under partial protection.}
-%     \label{fig:reintroeq}
-% \end{figure}
-
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.80\linewidth]{reintroduction_phi_0_vs_025_populations.pdf}
@@ -297,45 +237,26 @@ Yellowstone's wolf reintroduction illustrates how policy can reverse a local ext
     initially drives wolves functionally extinct while elk 
     rise to approximately $102$. Approximately $30$ wolves 
     are released in years $5$ and $6$. Under full protection, 
-    wolves peak at $225$ and stabilize at $177$, while elk 
-    stabilize at $33$. Under partial protection, wolves and 
-    elk stabilize at $93$ and $60$, respectively. One wolf 
-    unit represents approximately $10$ wolves.}
+    wolves peak at approximately $225$ and stabilize at $177$ 
+    ($17.7$ units), while elk stabilize at $33$. Under partial 
+    protection, wolves stabilize at approximately $93$ ($9.3$ units) 
+    and elk at $60$. Populations are in scaled units 
+    ($1$ wolf unit $\approx 10$ wolves).}
     \label{fig:reintropop}
 \end{figure}
-
-% \begin{figure}[!htbp]
-%     \centering
-%     \includegraphics[width=0.95\linewidth]
-%     {reintroduction_phi_0_vs_025_equilibria.pdf}
-%     \caption{Phase planes under full ($\phi=0$) and partial 
-%     ($\phi=0.25$) protection, with no further releases. 
-%     Streamlines show the flow, while colored curves represent 
-%     trajectories from nine initial conditions combining 
-%     $E_0\in\{15,50,102\}$ and $W_0\in\{0.3,5,15\}$. 
-%     All trajectories converge to stable coexistence equilibria 
-%     of approximately $(E^*,W^*)=(33,17.7)$ under full 
-%     protection and $(60,9.3)$ under partial protection.}
-%     \label{fig:reintroeq}
-% \end{figure}
-
-
 
 %%Fourth Section
 \section{Analysis/Conclusions}
 
-
-Overall, our model qualitatively captures how human pressures can affect wolf and elk populations. The simulations suggest that frontier expansion speed can change the path to equilibrium without changing the final state. We also simulated wolf decline and reintroduction and observed elk recovery toward carrying capacity when wolves are absent. However due to our choice of modeling we drastically simplify the wolves ecosystem as it could include mutliple prey or climate effects. This is a known weakness of the Beddington–DeAngelis Model.
+Overall, our model qualitatively captures how human pressures can affect wolf and elk populations. The simulations suggest that frontier expansion speed can change the path to equilibrium without changing the final state. We also simulated wolf decline and reintroduction and observed elk recovery toward carrying capacity when wolves are absent. However, we fail to account for species beyond elk and wolves, as well as changes in season or climate.
 If we had more time, we would have investigated different optimization methods for hunting and farming policies to achieve an equilibrium for humans, wolves, and elk. We also would have investigated other species in the Yellowstone ecosystem, such as bears, moose, and bison, which may also compete for shared resources. We also would have investigated the dynamics of reintroducing a population, including how difficult it is for a small number of wolves to reproduce and hunt.
 
 We learned that our model has a stable coexistence equilibrium that attracts every starting point we tested, as shown in our figures above. We also learned the impact that discrete outside influences, such as hunting and the reintroduction of wolves, can have on populations, which we modeled as discrete changes over time.
-One simplification that we could have considered is that hunters and farmers could be simplified into the same variable under something like human interaction, however this could have some affects on how we treat policy surrounding specific human behaviour. Ultimately, we learned the strong impact that policy can have on wolf and elk populations and the important role conservationists play in striving to achieve equilibrium for the safety of these animal populations and the welfare of national land. Our results show that there are many ways to reach a stable equilibrium, and choosing among them, whether to favor more wolves, more elk, or more room for agriculture, is ultimately a judgment call for policymakers.
-
-%TODO: do we need a concrete policy takeaway or is this enough?%
+We also could have simplified hunters and farmers into the same variable under something like human interaction. However, this would have some effects on how we treat policy surrounding specific human behavior. Ultimately, we learned the strong impact policy can have on wolf and elk populations. We also learned the important role conservationists play in striving to achieve equilibrium, for the safety of these animal populations, and the welfare of national land. Our results show that there are many ways to reach a stable equilibrium, and choosing among them (whether to favor more wolves, more elk, or more room for agriculture) is ultimately a judgment call for policymakers.
 
 \section{AI Disclosure}
 
-We used AI to help accelerate code production, experimentation, and translating our models to LaTeX. It also helped find resources for our literature review and explore the space adjacent to our research. This helped to iterate faster, validate models and plot the results among other things.  The ideas presented, modeling decisions, theoretical explorations and conclusions were ours. 
+We used AI to help accelerate code production, experimentation, and translating our models to LaTeX. It also helped find resources for our literature review and explore the space adjacent to our research. This helped to iterate faster, validate models and plot the results, among other things. The ideas presented, modeling decisions, theoretical explorations and conclusions were ours. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -343,13 +264,7 @@ We used AI to help accelerate code production, experimentation, and translating 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \FloatBarrier % Keep the figures from being put after the bibliography
 \clearpage
-%% If using bibtex, leave this uncommented
-\bibliography{refs} %if using bibtex, call your bibtex file refs.bib
 \bibliographystyle{alpha}
-
-%% If not using bibtex, comment out the previous two lines and uncomment those below
-%\begin{thebibliography}{99}
-%\bibitem{Vandermeersch} First reference goes here
-%\end{thebibliography}
+\bibliography{refs}
 
 \end{document}
