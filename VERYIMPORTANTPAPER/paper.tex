@@ -42,9 +42,7 @@ The reintroduction of wolves to Yellowstone National Park represents one of the 
 
 In contrast to Yellowstone's protections for wolves, the State of Utah takes a different approach. Under Utah's Wolf Management Plan, wolves that threaten livestock may be subject to lethal removal \cite{utah_wolves}. In addition, the state manages its elk population through the distribution of hunting permits \cite{utah_drawings}. Yellowstone emphasizes wolf conservation, while Utah's management also accounts for conflicts with livestock and regulated hunting.
 
-Because small changes in parameters can produce very different outcomes, simple Lotka--Volterra models are not robust. They also leave out many factors existant in the real world, such as time spent hunting according to prey density (handling time) and interference among predators (wolves going after the same elk). Holling Type~II adds handling time but still treats predators as independent \cite{holling1959}. To better model our population dynamics, we chose a Beddington--DeAngelis response, which keeps that handling-time effect and accounts for interference among wolves as predator density rises \cite{beddington1975,deangelis1975}. Additionally, we seek to test different human policies regarding hunting and farming not seen in protected areas such as Yellowstone, where much ecological study has been done \cite{ripple2012}.
-
-We model interactions among wolves, elk, farmers, hunters, and vegetation to examine how human policy affects the ecosystem. We acknowledge that the work presented here is not novel, but instead seeks to explore a simplified version of a complex problem to compare various policies and understand the mechanisms behind one of the greatest ecological success stories in American history. Below we generalize wolf and elk interactions and does not try to model a specific area or time period.
+Additionally, we seek to test different human policies regarding hunting and farming not seen in protected areas such as Yellowstone, where much ecological study has been done \cite{ripple2012}. We model interactions among wolves, elk, farmers, hunters, and vegetation to examine how human policy affects the ecosystem. Research has been done from the National Park Service with specific data analysis on the wolf population\cite{cassidy2025yellowstone}. Montana State also has researched how climate impacts these populations \cite{woleslagle2024wolf}. While we acknowledge that the work presented here is not novel, we seeks to explore a simplified version of a complex problem to compare various policies and understand the mechanisms behind one of the greatest ecological success stories in American history. Below we generalize wolf and elk interactions and does not try to model a specific area or time period.
 
 
 
@@ -63,7 +61,7 @@ We model interactions among wolves, elk, farmers, hunters, and vegetation to exa
 %% Second Section 
 \section{Modeling}
 
-The Lotka--Volterra predation term ($aEW$) ignores time spent hunting according to prey density and treats predators as independent. Holling Type~II adds handling time but still has no predator interference \cite{holling1959}. We use Beddington--DeAngelis \cite{beddington1975,deangelis1975},
+Because small changes in parameters can produce very different outcomes, simple Lotka--Volterra models are not robust. They also leave out many factors existant in the real world, such as time spent hunting according to prey density (handling time) and interference among predators (wolves going after the same elk). Holling Type~II adds handling time but still treats predators as independent \cite{holling1959}. To better model our population dynamics, we chose a Beddington--DeAngelis response, which keeps that handling-time effect and accounts for interference among wolves as predator density rises \cite{beddington1975,deangelis1975}.
 \[
 \frac{aEW}{1+ahE+cW},
 \]
@@ -86,6 +84,18 @@ No model is perfect, so we note the limitations of our modeling choices. For ins
     \item \textbf{$h_W$}: The per capita hunting rate of wolves by human hunters.
 
     \item \textbf{$p_F$}: The lethal removal rate of wolves driven by livestock protection policies.
+    
+    \item \textbf{$r$}: The elk  growth rate
+    
+    \item \textbf{$h$}: Time it takes for predator to hunt prey 
+    
+    \item \textbf{$c$}: Predator interference (ie. predator competition for the same elk)
+    
+    \item \textbf{$b$}: Conversion efficiency (ie. energy transfered)
+    
+    \item \textbf{$a$}: Attack rate
+
+    \item \textbf{$m$}: Wolf natural mortality
 \end{itemize}
 
 We begin our analysis by looking at the 3 equilibrium points.
@@ -315,7 +325,7 @@ Yellowstone's wolf reintroduction illustrates how policy can reverse a local ext
 \section{Analysis/Conclusions}
 
 
-Overall, our model qualitatively captures how human pressures can affect wolf and elk populations. The simulations suggest that frontier expansion speed can change the path to equilibrium without changing the final state. We also simulated wolf decline and reintroduction and observed elk recovery toward carrying capacity when wolves are absent.
+Overall, our model qualitatively captures how human pressures can affect wolf and elk populations. The simulations suggest that frontier expansion speed can change the path to equilibrium without changing the final state. We also simulated wolf decline and reintroduction and observed elk recovery toward carrying capacity when wolves are absent. However due to our choice of modeling we drastically simplify the wolves ecosystem as it could include mutliple prey or climate effects. This is a known weakness of the Beddington–DeAngelis Model.
 If we had more time, we would have investigated different optimization methods for hunting and farming policies to achieve an equilibrium for humans, wolves, and elk. We also would have investigated other species in the Yellowstone ecosystem, such as bears, moose, and bison, which may also compete for shared resources. We also would have investigated the dynamics of reintroducing a population, including how difficult it is for a small number of wolves to reproduce and hunt.
 
 We learned that our model has a stable coexistence equilibrium that attracts every starting point we tested, as shown in our figures above. We also learned the impact that discrete outside influences, such as hunting and the reintroduction of wolves, can have on populations, which we modeled as discrete changes over time.
